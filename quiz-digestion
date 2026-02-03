@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz – Digestion</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+.quiz-container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+.question {
+    margin-bottom: 20px;
+}
+.correct {
+    color: green;
+    font-weight: bold;
+}
+.incorrect {
+    color: red;
+}
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 25px;
+    font-size: 16px;
+}
+.result {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Quiz sur la digestion</h1>
+
+<div class="quiz-container" id="quiz"></div>
+
+<button onclick="submitQuiz()">Valider le quiz</button>
+
+<div class="result" id="result"></div>
+
+<script>
+const quizData = [
+{question:"Quelle condition précise doit réunir l’amylase pour se fixer sur son substrat ?",
+answers:["Elle doit se fixer sur de l’amidon à 37°C dans un milieu non acide","Elle agit uniquement à température ambiante","Elle nécessite un milieu très acide","Elle fonctionne uniquement à pH supérieur à 9"],
+correct:0},
+{question:"Quelle sécrétion digestive ne contient aucune enzyme ?",
+answers:["La bile","Le suc gastrique","Le suc pancréatique","La salive"],
+correct:0},
+{question:"Nom du mélange bol alimentaire + suc gastrique ?",
+answers:["Chyme","Chyle","Bol digestif","Gastrique"],
+correct:0},
+{question:"Quel organe neutralise l’acidité du chyme ?",
+answers:["Pancréas","Foie","Estomac","Glande salivaire"],
+correct:0},
+{question:"Surface d’absorption de l’intestin grêle ?",
+answers:["200 m²","20 m²","2000 m²","2 m²"],
+correct:0},
+{question:"Enzyme pancréatique pour l’amidon ?",
+answers:["Amylase pancréatique","Pepsine","Lipase","Sucrase"],
+correct:0},
+{question:"Rôle de la bile ?",
+answers:["Émulsionner les lipides","Hydrolyser les lipides","Neutraliser l’acide","Activer les enzymes"],
+correct:0},
+{question:"Quand parle-t-on de chyle ?",
+answers:["Dans l’intestin grêle","Dans la bouche","Dans le côlon","Dans le foie"],
+correct:0},
+{question:"Déplacement du bol alimentaire ?",
+answers:["Péristaltisme","Segmentation","Diffusion","Contraction"],
+correct:0},
+{question:"Rôle du gros intestin ?",
+answers:["Absorption eau et sels minéraux","Absorption lipides","Absorption glucides","Absorption protéines"],
+correct:0}
+];
+
+const quiz = document.getElementById("quiz");
+
+quizData.forEach((q, i) => {
+    let html = `<div class="question"><h3>${i+1}. ${q.question}</h3>`;
+    q.answers.forEach((a, j) => {
+        html += `
+        <label>
+            <input type="radio" name="q${i}" value="${j}">
+            <span id="q${i}a${j}">${a}</span>
+        </label><br>`;
+    });
+    html += `</div>`;
+    quiz.innerHTML += html;
+});
+
+function submitQuiz() {
+    let score = 0;
+    quizData.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) {
+            if (parseInt(selected.value) === q.correct) score++;
+        }
+        q.answers.forEach((_, j) => {
+            const span = document.getElementById(`q${i}a${j}`);
+            if (j === q.correct) span.classList.add("correct");
+            else span.classList.add("incorrect");
+        });
+    });
+    document.getElementById("result").innerText =
+        `Score : ${score} / ${quizData.length}`;
+}
+</script>
+
+</body>
+</html>
